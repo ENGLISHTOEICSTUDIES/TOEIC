@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOEIC Practice Test - 50 Questions</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    line-height: 1.5;
+    background: #f7f7f7;
+    color: #222;
+  }
+  h1 {
+    text-align: center;
+    border-bottom: 3px solid #333;
+    padding-bottom: 10px;
+  }
+  .instructions {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+  }
+  .question-block {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+  }
+  .question-number {
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  .options label {
+    display: block;
+    padding: 6px 8px;
+    margin: 4px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .options label:hover {
+    background: #eee;
+  }
+  .options input {
+    margin-right: 8px;
+  }
+  #submitBtn, #retryBtn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: bold;
+    background: #333;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 25px 0;
+  }
+  #submitBtn:hover, #retryBtn:hover {
+    background: #555;
+  }
+  #resultBox {
+    display: none;
+    background: #fff;
+    border: 2px solid #333;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  #resultBox h2 {
+    margin-top: 0;
+  }
+  .score-number {
+    font-size: 40px;
+    font-weight: bold;
+    margin: 10px 0;
+  }
+  .correct-answer {
+    border: 2px solid #2e7d32;
+  }
+  .wrong-answer {
+    border: 2px solid #c62828;
+  }
+  .explanation {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #fdecea;
+    border-left: 4px solid #c62828;
+    font-size: 15px;
+  }
+  .correct-tag {
+    color: #2e7d32;
+    font-weight: bold;
+  }
+  .wrong-tag {
+    color: #c62828;
+    font-weight: bold;
+  }
+  .unanswered {
+    border: 2px solid #ef6c00;
+  }
+</style>
+</head>
+<body>
+
+<h1>TOEIC Practice Test</h1>
+<div class="instructions">
+  <p><strong>Instructions:</strong> This test has 50 questions (Part 5 style - sentence completion). Choose the best answer (A, B, C, or D) to complete each sentence. When you finish, click "Submit Test" to see your estimated TOEIC score. After each question you answered incorrectly, an explanation will appear in English.</p>
+</div>
+
+<form id="quizForm"></form>
+<button id="submitBtn" onclick="gradeQuiz()">Submit Test</button>
+
+<div id="resultBox">
+  <h2>Your Result</h2>
+  <div id="rawScore"></div>
+  <div class="score-number" id="toeicScore"></div>
+  <div id="scoreLevel"></div>
+  <button id="retryBtn" onclick="location.reload()">Retry Test</button>
+</div>
+
+<script>
+const questions = [
+{q:"The company's new policy has improved employee ______ significantly over the past year.", options:["satisfy","satisfying","satisfaction","satisfied"], answer:2, explanation:"After 'employee', the sentence needs a noun to serve as the object of 'improved'. 'Satisfaction' is the abstract noun form. 'Satisfy' is a verb, 'satisfying' and 'satisfied' are adjective/participle forms."},
+{q:"All ______ must submit their reports by Friday afternoon.", options:["employ","employee","employees","employment"], answer:2, explanation:"The subject needs a plural countable noun referring to people. 'Employees' (plural, person) is correct because 'all' signals more than one person."},
+{q:"The manager asked for more ______ before making a final decision.", options:["informations","information","informative","inform"], answer:1, explanation:"'Information' is an uncount noun and never takes a plural -s. 'Informations' is incorrect; the other options are not nouns."},
+{q:"We need to buy new office ______ for the meeting room.", options:["furnitures","furniture","furnish","furnished"], answer:1, explanation:"'Furniture' is an uncount noun, so it has no plural form. 'Furnitures' is a common but incorrect form."},
+{q:"The ______ of the new product was delayed due to technical problems.", options:["launch","launcher","launching","launched"], answer:0, explanation:"After 'the...of', a noun is required as the subject. 'Launch' works as a noun meaning the introduction of a product. 'Launcher' means a person or device, which does not fit the context."},
+{q:"Every ______ in the department received a bonus this quarter.", options:["employ","employer","employee","employed"], answer:2, explanation:"'Employee' refers to a person who works for a company, which fits the context of receiving a bonus. 'Employer' refers to the person or company that hires people, which is the opposite meaning."},
+{q:"The company's ______ increased after the merger with another firm.", options:["produce","productive","productivity","produced"], answer:2, explanation:"An abstract noun is needed as the subject of 'increased'. 'Productivity' means the rate of output, which fits. 'Productive' is an adjective, and 'produce/produced' are verb forms."},
+{q:"Please give me some ______ on how to fix this printer.", options:["advices","advise","advice","advising"], answer:2, explanation:"'Advice' is an uncount noun and has no plural form ('advices' is incorrect). 'Advise' is the verb form, and 'advising' is a gerund/participle."},
+{q:"The ______ of the survey showed that customers prefer online shopping.", options:["result","results","resulted","resulting"], answer:1, explanation:"'Results' (plural) is correct because a survey usually produces several findings, and 'the results of the survey' is the standard business phrase."},
+{q:"Applicants must have strong communication ______ to be considered for this position.", options:["skill","skills","skilled","skillful"], answer:1, explanation:"'Skills' (plural noun) is required because job requirements are usually listed in the plural. 'Skill' (singular) would need an article like 'a skill'."},
+{q:"The board approved the ______ of a new branch in Casablanca.", options:["establish","established","establishment","establishing"], answer:2, explanation:"A noun is needed as the object of 'approved'. 'Establishment' is the noun form meaning the act of creating something. The other options are verb forms."},
+{q:"Our team is responsible for customer ______ in the online store.", options:["service","serve","served","serving"], answer:0, explanation:"'Service' is a noun that combines with 'customer' to form the compound noun 'customer service'. The other choices are verb forms and do not fit after 'customer'."},
+{q:"The company offers health ______ to all full-time staff.", options:["insure","insured","insurance","insuring"], answer:2, explanation:"'Insurance' is the correct noun to complete the compound noun 'health insurance'. 'Insure' is a verb, and 'insured/insuring' are verb forms."},
+{q:"There has been a significant ______ in sales this quarter.", options:["increase","increasing","increased","increasingly"], answer:0, explanation:"After 'a significant', a singular countable noun is needed. 'Increase' can function as a noun meaning a rise in amount."},
+{q:"The ______ between the two departments improved after the workshop.", options:["cooperate","cooperation","cooperative","cooperatively"], answer:1, explanation:"'Cooperation' is the abstract noun needed as the subject of the sentence. 'Cooperate' is a verb, and the other options are adjective/adverb forms."},
+{q:"Each ______ received a certificate at the end of the training program.", options:["participant","participation","participate","participating"], answer:0, explanation:"'Participant' refers to a person who takes part in something, which fits because a person receives a certificate. 'Participation' refers to the abstract act of taking part, not a person."},
+{q:"The new equipment requires very little ______.", options:["maintain","maintenance","maintained","maintaining"], answer:1, explanation:"'Maintenance' is the correct abstract noun meaning the process of keeping something in good condition. It is also an uncount noun, so 'little' (not 'few') is used correctly with it."},
+{q:"The ______ of the contract will take place next Monday.", options:["sign","signing","signature","signed"], answer:2, explanation:"'Signature' means the act of signing or the written name itself, and fits as the subject noun. 'Signing' is also possible grammatically as a gerund, but 'signature' is the standard noun used in this business context."},
+{q:"Job ______ increased by 15% compared to last year.", options:["apply","applicant","applicants","applications"], answer:3, explanation:"'Applications' (plural, compound noun with 'job') refers to the documents submitted for a job, and matches the idea of a number that can increase. 'Applicants' refers to people, not documents."},
+{q:"The hotel provides free ______ for all guests.", options:["park","parking","parked","parks"], answer:1, explanation:"'Parking' is an uncount noun referring to the space or service for leaving vehicles. It does not take a plural form in this meaning."},
+{q:"The company's ______ grew steadily over the past five years.", options:["profit","profitable","profitably","profiting"], answer:0, explanation:"'Profit' is a countable/uncount noun that fits as the subject of 'grew'. The other options are adjective or adverb forms and cannot be the subject."},
+{q:"We received several ______ about the quality of the new product.", options:["complain","complaint","complaints","complaining"], answer:2, explanation:"'Complaints' (plural noun) is correct because 'several' requires a plural countable noun."},
+{q:"The ______ of the building will begin next month.", options:["construct","constructive","construction","constructed"], answer:2, explanation:"'Construction' is the noun form meaning the process of building something, and it fits as the subject after 'the'. 'Constructive' is an adjective meaning helpful."},
+{q:"All visitors must show valid ______ before entering the building.", options:["identify","identification","identified","identifying"], answer:1, explanation:"'Identification' is the noun referring to a document that proves who someone is. It is also an uncount noun in this context, which is why no article is needed."},
+{q:"The ______ between the two companies will be finalized this week.", options:["merge","merger","merged","merging"], answer:1, explanation:"'Merger' is the correct noun meaning the combination of two companies. 'Merge' is mainly a verb; using 'merger' as a noun is standard in business English."},
+{q:"Customer ______ is our top priority at this company.", options:["satisfy","satisfaction","satisfied","satisfying"], answer:1, explanation:"'Satisfaction' is the abstract noun needed as the subject, combined with 'customer' to form a compound noun. The other choices are verb or adjective forms."},
+{q:"The seminar will cover the basic ______ of financial planning.", options:["principle","principles","principled","principally"], answer:1, explanation:"'Principles' (plural noun) is correct because 'basic' modifies more than one core idea, and the phrase 'basic principles' is a common collocation."},
+{q:"The training program focuses on improving ______ skills.", options:["manage","manager","managerial","managed"], answer:2, explanation:"This blank needs an adjective, not a noun, since it describes 'skills'. 'Managerial' is the adjective form meaning related to management, which correctly modifies the noun 'skills'."},
+{q:"There is a strong ______ for skilled workers in this industry.", options:["demand","demanding","demanded","demandingly"], answer:0, explanation:"'Demand' functions as a noun here, meaning the need or desire for something, and fits after the article 'a' and adjective 'strong'."},
+{q:"The ______ of the meeting was to discuss the annual budget.", options:["purpose","purposely","purposeful","purposing"], answer:0, explanation:"'Purpose' is a noun meaning the reason for something, and it is the subject of the sentence. The other choices are adverb or adjective forms."},
+{q:"Please keep your ______ documents in a safe place.", options:["personal","personally","personality","person"], answer:0, explanation:"This blank needs an adjective to describe 'documents', not a noun. 'Personal' is the correct adjective form meaning private or belonging to an individual."},
+{q:"The company plans to expand its ______ into overseas markets.", options:["operate","operation","operations","operational"], answer:2, explanation:"'Operations' (plural noun) refers to a company's business activities and fits as the object of 'expand'. 'Operational' is an adjective, and 'operate' is a verb."},
+{q:"The report highlights several ______ in the current system.", options:["weak","weakness","weaknesses","weakly"], answer:2, explanation:"'Weaknesses' (plural noun) is correct because 'several' requires a plural countable noun."},
+{q:"The city council approved the ______ of a new park downtown.", options:["develop","developer","development","developing"], answer:2, explanation:"'Development' is the abstract noun meaning the process of creating something, and fits as the object of 'approved'. 'Developer' refers to a person or company, not a process."},
+{q:"The factory has strict safety ______ that all workers must follow.", options:["regulate","regulation","regulations","regulatory"], answer:2, explanation:"'Regulations' (plural noun) is correct because rules are usually referred to in the plural, and 'safety regulations' is a common compound noun phrase."},
+{q:"The ______ was impressed by the candidate's confidence during the interview.", options:["interview","interviewer","interviewing","interviewed"], answer:1, explanation:"'Interviewer' refers to the person who asks the questions, which fits the subject of the sentence. 'Interview' refers to the event itself, not a person."},
+{q:"We are looking for candidates with excellent ______ abilities.", options:["organize","organizer","organizational","organization"], answer:2, explanation:"An adjective is needed to describe 'abilities', not a noun. 'Organizational' is the correct adjective form meaning related to organizing."},
+{q:"The ______ decided to postpone the product launch until next quarter.", options:["manage","management","managerial","managing"], answer:1, explanation:"'Management' here refers to the group of people who run a company (an abstract/collective noun used as the subject). 'Managerial' is an adjective and cannot be the subject alone."},
+{q:"The airline offers several ______ to major cities in Europe.", options:["connect","connection","connections","connective"], answer:2, explanation:"'Connections' (plural noun) is correct because 'several' requires a plural countable noun, and it refers to flight routes."},
+{q:"The workshop will provide useful ______ for new employees.", options:["guide","guidance","guided","guiding"], answer:1, explanation:"'Guidance' is an uncount abstract noun meaning help or advice, and fits after the adjective 'useful'. 'Guide' usually refers to a person or a book, which does not fit this context."},
+{q:"The committee is reviewing the ______ of the proposed budget cuts.", options:["implicate","implication","implications","implicated"], answer:2, explanation:"'Implications' (plural noun) refers to the possible effects or consequences of a decision, and 'the implications of' is a standard phrase."},
+{q:"The two companies signed an ______ to share technology.", options:["agree","agreement","agreeable","agreeing"], answer:1, explanation:"'Agreement' is the noun meaning a formal arrangement between parties, and it is the object of 'signed'. 'Agree' is a verb, and 'agreeable' is an adjective."},
+{q:"The ______ of the new software will take about two weeks.", options:["install","installer","installation","installing"], answer:2, explanation:"'Installation' is the abstract noun meaning the process of setting up software, and it functions as the subject of the sentence."},
+{q:"Our department needs more ______ to complete the project on time.", options:["assist","assistant","assistants","assistance"], answer:3, explanation:"'Assistance' is an uncount noun meaning help, and fits with 'more' in this context, since the sentence refers to general support rather than a specific number of people."},
+{q:"The two ______ discussed the terms of the new contract for hours.", options:["negotiate","negotiator","negotiators","negotiation"], answer:2, explanation:"'Negotiators' (plural noun for people) is needed as the subject, since 'two' before a noun indicates more than one countable person doing the action."},
+{q:"The article discusses the ______ of social media on modern business.", options:["influence","influential","influenced","influencing"], answer:0, explanation:"'Influence' functions as a noun here meaning effect or impact, and it is the object of 'discusses'."},
+{q:"The team's ______ to the project was recognized by senior management.", options:["contribute","contributor","contribution","contributing"], answer:2, explanation:"'Contribution' is the abstract noun meaning something given or done to help, and it fits as the subject of the sentence."},
+{q:"The ______ for the new position closes at the end of this month.", options:["apply","applicant","application","applying"], answer:2, explanation:"'Application' refers to the process or the form submitted for a job, which fits as the subject of 'closes'. 'Applicant' refers to a person, not a process or deadline."},
+{q:"The consultants gave several useful ______ for improving efficiency.", options:["suggest","suggestion","suggestions","suggestive"], answer:2, explanation:"'Suggestions' (plural noun) is correct because 'several' requires a plural countable noun, and it refers to pieces of advice given."},
+{q:"The ______ of the annual conference has been changed to October.", options:["schedule","scheduling","scheduled","schedules"], answer:0, explanation:"'Schedule' functions as a singular noun here meaning the planned date, and it is the subject of the sentence. 'Scheduling' would refer to the general act of planning, which does not fit as well with 'has been changed'."}
+];
+
+const form = document.getElementById('quizForm');
+
+questions.forEach((item, i) => {
+  const block = document.createElement('div');
+  block.className = 'question-block';
+  block.id = 'block-' + i;
+
+  const qNum = document.createElement('div');
+  qNum.className = 'question-number';
+  qNum.textContent = (i + 1) + ". " + item.q;
+  block.appendChild(qNum);
+
+  const optsDiv = document.createElement('div');
+  optsDiv.className = 'options';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  item.options.forEach((opt, j) => {
+    const label = document.createElement('label');
+    label.innerHTML = '<input type="radio" name="q' + i + '" value="' + j + '"> (' + letters[j] + ') ' + opt;
+    optsDiv.appendChild(label);
+  });
+  block.appendChild(optsDiv);
+
+  const expl = document.createElement('div');
+  expl.className = 'explanation';
+  expl.id = 'expl-' + i;
+  expl.textContent = item.explanation;
+  block.appendChild(expl);
+
+  form.appendChild(block);
+});
+
+function gradeQuiz() {
+  let correctCount = 0;
+  let unansweredCount = 0;
+
+  questions.forEach((item, i) => {
+    const selected = form.querySelector('input[name="q' + i + '"]:checked');
+    const block = document.getElementById('block-' + i);
+    const expl = document.getElementById('expl-' + i);
+
+    block.classList.remove('correct-answer', 'wrong-answer', 'unanswered');
+
+    if (!selected) {
+      unansweredCount++;
+      block.classList.add('unanswered');
+      expl.style.display = 'block';
+      expl.textContent = "You did not answer this question. " + item.explanation;
+    } else if (parseInt(selected.value) === item.answer) {
+      correctCount++;
+      block.classList.add('correct-answer');
+      expl.style.display = 'none';
+    } else {
+      block.classList.add('wrong-answer');
+      expl.style.display = 'block';
+    }
+  });
+
+  const total = questions.length;
+  const percentage = correctCount / total;
+
+  // Simplified TOEIC-style score estimate (reading section scale: 5 to 495)
+  let toeicScore = Math.round(5 + percentage * 490);
+  toeicScore = Math.min(495, Math.max(5, toeicScore));
+
+  let level = "";
+  if (toeicScore >= 400) {
+    level = "Advanced level - Excellent command of business English grammar.";
+  } else if (toeicScore >= 300) {
+    level = "Upper-intermediate level - Good understanding, but review your mistakes below.";
+  } else if (toeicScore >= 200) {
+    level = "Intermediate level - Keep practicing nouns and sentence structure.";
+  } else {
+    level = "Basic level - Review the noun rules carefully and try again.";
+  }
+
+  document.getElementById('rawScore').textContent =
+    "You answered " + correctCount + " out of " + total + " questions correctly.";
+  document.getElementById('toeicScore').textContent =
+    "Estimated TOEIC Score: " + toeicScore + " / 495";
+  document.getElementById('scoreLevel').textContent = level;
+
+  document.getElementById('resultBox').style.display = 'block';
+  document.getElementById('submitBtn').style.display = 'none';
+
+  document.getElementById('resultBox').scrollIntoView({behavior: 'smooth'});
+}
+</script>
+
+</body>
+</html>
